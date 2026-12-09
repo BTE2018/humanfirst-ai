@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Human Agency Passport v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "accessibility",
+    "trust",
+    "agency"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proficiency",
+        "language"
+      ],
+      "properties": {
+        "proficiency": {
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ]
+        },
+        "language": {
+          "enum": [
+            "plain",
+            "professional",
+            "technical"
+          ]
+        }
+      }
+    },
+    "trust": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "share_optional_profile",
+        "confirm_external_actions"
+      ],
+      "properties": {
+        "share_optional_profile": {
+          "const": false
+        },
+        "confirm_external_actions": {
+          "const": true
+        }
+      }
+    },
+    "agency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "verification_prompts"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "answer",
+            "collaborate",
+            "think"
+          ]
+        },
+        "verification_prompts": {
+          "const": true
+        }
+      }
+    }
+  }
+}

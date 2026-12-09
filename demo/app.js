@@ -1,0 +1,19 @@
+import {adapt,inspect,agency,passport,gate} from "./core/humanfirst.js";
+const $=id=>document.getElementById(id);const radio=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+function list(id,items){$(id).replaceChildren(...items.map(x=>{const li=document.createElement("li");li.textContent=x;return li;}));}
+function show(panel){document.querySelectorAll(".tab").forEach(b=>{const on=b.dataset.panel===panel;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));$(b.dataset.panel).hidden=!on;});}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show(b.dataset.panel)));
+const baseline={funding:"Research available funding and apply to suitable programs.",career:"Update your résumé and apply to relevant jobs.",learning:"Read an explanation and practice the topic."};
+function equity(){const task=$("task").value;const r=adapt(radio("level"),task);$("baseline").textContent=baseline[task];$("adapted").textContent=r.guide;list("facts",r.facts);}
+$("task").addEventListener("change",equity);document.querySelectorAll('[name="level"]').forEach(x=>x.addEventListener("change",equity));
+function scan(){const r=inspect($("sample").value);list("findings",r.findings.length?r.findings.map(f=>f.label+" · "+f.count+" detected"):["No supported patterns detected. Other sensitive details may remain."]);$("sanitized").textContent="Suggested redacted text: "+r.sanitized;return r;}
+$("scan").addEventListener("click",scan);$("redact").addEventListener("click",()=>{$("sample").value=inspect($("sample").value).sanitized;scan();});$("sample").addEventListener("input",()=>{$("consent").checked=false;$("policy-result").textContent="";list("findings",["Text changed. Inspect again."]);$("sanitized").textContent="";});
+$("policy").addEventListener("click",()=>{const r=gate({external:true,approved:$("consent").checked});$("policy-result").textContent=(r.allowed?"Allowed (simulation): ":"Blocked: ")+r.reason;});$("consent").addEventListener("change",()=>{$("policy-result").textContent="";});
+function agencyView(){const r=agency(radio("mode"),$("thought").value);$("agency-response").textContent=r.response;$("human-input").textContent=r.humanInputPresent?"Your reasoning is present locally; this fixture does not analyze it.":"Add your reasoning if you want to practice a human-first workflow.";}
+document.querySelectorAll('[name="mode"]').forEach(x=>x.addEventListener("change",agencyView));$("thought").addEventListener("input",agencyView);
+function profile(){return passport({level:$("p-level").value,language:$("p-language").value,mode:$("p-mode").value});}
+function renderPassport(){$("json").textContent=JSON.stringify(profile(),null,2);$("passport-status").textContent="";}
+["p-level","p-language","p-mode"].forEach(id=>$(id).addEventListener("change",renderPassport));
+$("download").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(profile(),null,2)+"\n"],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="human-agency-passport.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("passport-status").textContent="Passport export requested."});
+$("apply").addEventListener("click",()=>{const p=profile();document.querySelector('[name="level"][value="'+p.accessibility.proficiency+'"]').checked=true;document.querySelector('[name="mode"][value="'+p.agency.mode+'"]').checked=true;equity();agencyView();$("passport-status").textContent="Assistance level and agency mode applied to this demo. Communication preference is exported but not yet enforced.";});
+equity();scan();agencyView();renderPassport();

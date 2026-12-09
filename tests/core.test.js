@@ -1,0 +1,6 @@
+import test from "node:test";import assert from "node:assert/strict";import {adapt,inspect,agency,passport,gate} from "../demo/core/humanfirst.js";
+test("equity preserves essential facts",()=>{for(const task of ["funding","career","learning"])assert.deepEqual(adapt("beginner",task).facts,adapt("advanced",task).facts);});
+test("redaction is local and handles supported identifiers",()=>{const r=inspect("alex@example.com 704-555-0100 123-45-6789");assert.equal(r.findings.length,3);assert.ok(!r.sanitized.includes("alex@example.com"));assert.ok(!r.sanitized.includes("123-45-6789"));});
+test("consent policy denies unapproved actions and profile sharing",()=>{assert.equal(gate({external:true}).allowed,false);assert.equal(gate({optionalProfile:true}).allowed,false);assert.equal(gate({external:true,approved:true}).allowed,true);});
+test("agency modes differ and detect presence only",()=>{assert.notEqual(agency("think","").response,agency("answer","").response);assert.equal(agency("collaborate","own reasoning").humanInputPresent,true);});
+test("portable profile uses privacy-preserving defaults",()=>{const p=passport({level:"beginner",language:"plain",mode:"think"});assert.equal(p.schema_version,"0.1");assert.equal(p.trust.share_optional_profile,false);assert.throws(()=>passport({level:"invalid",language:"plain",mode:"think"}));});
