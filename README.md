@@ -17,6 +17,7 @@ Open http://localhost:8000. To deploy to Netlify, import this GitHub repository,
 - Equity: compare fixed, scenario-specific guidance for three proficiency levels while preserving shared essential facts.
 - Trust: locally inspect and redact a limited set of identifier patterns and run a deterministic consent-policy check.
 - Agency: switch between illustrative answer, collaborate and think modes; practice independent reasoning.
+- Impact report: live local interaction indicators, practice-question feedback, identifier counts before/after redaction, consent decisions, and privacy-preserving JSON export. Illustrative research outputs are labeled hypothetical and are not combined with session metrics.
 - Passport: create, export and apply selected preferences using a versioned JSON format.
 - Core: import reusable JavaScript functions from demo/core/humanfirst.js. No server, provider API, accounts or analytics are needed.
 
