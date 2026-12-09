@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Human Agency Passport v0.1",
+  "title": "HumanFirst AI Profile v0.1",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -50,6 +50,13 @@
         },
         "confirm_external_actions": {
           "const": true
+        },
+        "sensitive_data_handling": {
+          "enum": [
+            "review",
+            "minimize"
+          ],
+          "default": "review"
         }
       }
     },

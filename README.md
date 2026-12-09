@@ -18,10 +18,10 @@ Open http://localhost:8000. To deploy to Netlify, import this GitHub repository,
 - Trust: locally inspect and redact a limited set of identifier patterns and run a deterministic consent-policy check.
 - Agency: switch between illustrative answer, collaborate and think modes; practice independent reasoning.
 - Impact report: live local interaction indicators, practice-question feedback, identifier counts before/after redaction, consent decisions, and privacy-preserving JSON export. Illustrative research outputs are labeled hypothetical and are not combined with session metrics.
-- Passport: create, export and apply selected preferences using a versioned JSON format.
+- HumanFirst AI Profile: establish guidance level, communication style, privacy preview behavior and agency mode before entering the lab; apply to start a new local session or export preferences independently.
 - Core: import reusable JavaScript functions from demo/core/humanfirst.js. No server, provider API, accounts or analytics are needed.
 
-**Limitations:** This is a working interaction prototype, not a live model integration, security certification, validated benchmark or completed research study. The baseline and adapted responses are authored fixtures, not a fair model performance comparison. The identifier detector can miss sensitive information. The policy gate demonstrates application-controlled checks only. The Passport language preference is exported but not enforced in v0.1. No participant data is collected.
+**Limitations:** This is a working interaction prototype, not a live model integration, security certification, validated benchmark or completed research study. The baseline and adapted responses are authored fixtures, not a fair model performance comparison. The identifier detector can miss sensitive information. The policy gate demonstrates application-controlled checks only. Communication changes a separate authored style example; privacy preferences change when the local minimized-text preview runs. No provider policy is enforced outside the reference application. No participant data is collected.
 
 ## Why this matters
 
@@ -31,7 +31,7 @@ Our proposed differentiation is a portable, user-controlled intervention layer p
 
 ## Architecture
 
-Human → portable Passport → Equity / Trust / Agency engines → supported model adapter → response and outcome evaluation.
+Human → HumanFirst AI Profile → Equity / Trust / Agency engines → local Impact Report. Live model adapters and research evaluation remain planned.
 
 The browser-based core is the first implementation. Planned stages add an audited backend adapter, server-side policy enforcement, consented research workflows and independent deployment. See [architecture](docs/architecture.md), [research plan](docs/research.md), [roadmap](ROADMAP.md), and [security](SECURITY.md).
 
